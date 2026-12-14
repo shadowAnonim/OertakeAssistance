@@ -1,0 +1,14 @@
+# Выгрузка отладочного UART прошивки РСОА в консоль Renode (этапы S1-S2).
+# Полезно, чтобы увидеть фактический текст: баннер BOOT, строку интерфейсов IF,
+# шаги 100 Гц (CYC) и строки HB.
+# Запуск:
+#   renode --console -e "include @tools/renode/stm32f407_console.resc"
+#
+# Прогон ограничен 3 секундами модельного времени и завершается сам.
+
+mach create "oa_console"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery.repl
+showAnalyzer sysbus.usart1
+sysbus LoadELF @build/Debug/OertakeAssistance.elf
+emulation RunFor "00:00:03"
+quit

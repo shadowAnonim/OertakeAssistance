@@ -1,0 +1,79 @@
+# --- STM32Cube / CMake build artefacts ---
+build/
+.cache/
+*.elf
+*.map
+*.bin
+*.hex
+*.su
+*.d
+
+# --- VS Code / STM32Cube extension local state ---
+.settings/
+*.code-workspace
+
+# --- Unity (появится на этапе 3; самого проекта пока нет) ---
+Simulator/**/Library/
+Simulator/**/Temp/
+Simulator/**/Obj/
+Simulator/**/Logs/
+Simulator/**/UserSettings/
+Simulator/**/Build/
+Simulator/**/Builds/
+Simulator/**/[Mm]emoryCaptures/
+Simulator/**/*.csproj
+Simulator/**/*.sln
+
+# --- Host-side native build (нативная DLL ядра, этап E) ---
+out/
+*.dll
+*.pdb
+*.lib
+*.exp
+
+# --- Renode (эмулятор STM32, этап B) ---
+renode-*.zip
+tools/renode/*.log
+tools/renode/*.robot.xml
+tools/renode/results/
+
+# --- Артефакты прогона renode-test (robot framework) ---
+/robot_output.xml
+/log.html
+/report.html
+/logs/
+/snapshots/
+/results-*.xml
+
+# --- Служебные артефакты инструментов (SimInTech, Nextion Editor, Python) ---
+
+# Рабочие markdown-заметки (локально, в репозиторий не входят)
+*.md
+
+# Учебные материалы (лекции, лабораторные, пособия) - локально, в репозиторий не входят
+docs/Materials/
+
+# SimInTech: автоматические резервные копии модели (_history) и служебные файлы рядом с .prt
+**/_history/
+*.mgr
+simintech-output/
+
+# Nextion Editor: крупные бинарные проекты/прошивки в репозиторий не коммитятся
+# (проект экрана ведётся вне репозитория, этап S7)
+*.hmi
+*.tft
+*.zi
+
+# Python: кэши и альтернативные каталоги генерации UI (generate_ui_images.py --out UI_480x272)
+__pycache__/
+*.pyc
+*.pyo
+UI_*/
+
+# Временные lock-файлы офисных редакторов (например, mapping.csv в LibreOffice)
+.~lock.*#
+
+# --- OS / IDE ---
+.vs/
+Thumbs.db
+desktop.ini

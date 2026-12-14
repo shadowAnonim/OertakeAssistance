@@ -1,0 +1,33 @@
+# Сквозной прогон CSV-профиля 30 с на реальном ELF (S6, S10).
+# Сборка эмуляционного варианта (профиль задаётся OA_PROFILE_CSV, по умолчанию
+# tests/data/scenario_30s.csv; для сценария SimInTech — см. ниже):
+#   cmake -S . -B build/emu -G Ninja -DCMAKE_BUILD_TYPE=Debug -DOA_DATA_SOURCE=csv \
+#         -DOA_PROFILE_CSV=simintech-scenario/data/scenario_simintech.csv
+#   cmake --build build/emu
+# Запуск:
+#   renode --console -e "include @tools/renode/stm32f407_profile.resc"
+#
+# Журнал USART1 выводится в TCP-порт 3456 (telnet без эха): подключитесь
+# клиентом и увидите строки алгоритма st=INIT -> MONITOR -> TRACK -> SETTLE
+# -> MONITOR (последовательность зависит от профиля сборки).
+#
+# Данные берутся из таблицы профиля, а не из CAN/SPI: в Renode модель CAN
+# не инициализируется.
+#
+# Окно 80 с модельного времени (а не 32): в Renode SysTick отстаёт от модельного
+# времени примерно в 2,3 раза (тайминги Renode), и
+# прошивка проходит свои 30 с только к ~70 с модели.
+
+mach create "oa_profile"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery.repl
+emulation CreateServerSocketTerminal 3456 "uart1" false
+connector Connect sysbus.usart1 uart1
+sysbus LoadELF @build/emu/OertakeAssistance.elf
+
+# Пауза 6 с: клиент должен успеть подключиться к порту 3456 до старта.
+python "import time; time.sleep(6)"
+
+emulation RunFor "00:01:20"
+quit
+
+

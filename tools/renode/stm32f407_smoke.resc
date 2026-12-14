@@ -1,0 +1,19 @@
+# Дымовой прогон прошивки РСОА (этап S1).
+# Платформа: STM32F4-Discovery (STM32F407VGT6).
+# Запуск:
+#   renode --console -e "include @tools/renode/stm32f407_smoke.resc"
+
+:name: stm32f407_oa_smoke
+:description: "Прошивка печатает BOOT и HB в sysbus.usart1 (USART1, PA9/PA10)"
+
+using sysbus
+
+mach create "oa_smoke"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery.repl
+
+# Отладочный UART
+showAnalyzer sysbus.usart1
+
+sysbus LoadELF @build/Debug/OertakeAssistance.elf
+
+start
