@@ -1,4 +1,4 @@
-IF uart=ok time=ok can=fail spi=ok gpio=ok src=csv
+IF uart=ok time=ok can=fail spi=ok gpio=ok pulse=ok src=csv
 A t=0 d=0.000 rref=0.000 rmeas=0.000 e=0.000 u=0.000 st=INIT lv=NONE
 
 BOOT 0.2.0-s2 SYSCLK=168000000 CLK=HSE-PLL STEP=10ms
